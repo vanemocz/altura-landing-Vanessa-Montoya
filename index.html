@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Altura Cowork - Espacios de coworking en Medellin</title>
+    <meta name="description" content="Altura Cowork: escritorios flexibles, oficinas privadas y salas de reunión en El Poblado, Laureles y Envigado, Medellín.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <script>
@@ -37,98 +36,106 @@
 </head>
 
 <body class="bg-background font-sans text-foreground">
-    
+
     <!-- Encabezado -->
-    <header id="home" class="site-header">
-        <a href="#home" class="logo">Altura <span>Cowork</span></a>
-        <nav class="main-nav">
-            <ul>
-                <li><a href="#home">Inicio</a></li>
-                <li><a href="#about">Nosotros</a></li>
-                <li><a href="#spaces">Espacios</a></li>
-                <li><a href="#faq">Preguntas</a></li>
-                <li><a href="#testimonials">Opiniones</a></li>
-                <li><a href="#pricing">Precios</a></li>
-            </ul>
-        </nav>
+    <header id="home" class="site-header border-b border-white/10 px-5 py-4">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between">
+            <a href="#home" class="logo text-xl font-bold">Altura <span class="text-xs text-accent">Cowork</span></a>
+
+            <!-- Menú móvil con checkbox -->
+            <input type="checkbox" id="menu-toggle" class="peer sr-only">
+            <label for="menu-toggle" class="menu-toggle cursor-pointer rounded-pill border border-accent px-4 py-3 text-sm peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent md:hidden">☰ Menú</label>
+
+            <nav class="main-nav hidden w-full peer-checked:block md:block md:w-auto" aria-label="Navegación principal">
+                <ul class="pt-2 md:flex md:gap-6 md:pt-0">
+                    <li><a href="#home" class="block py-3 text-sm text-muted transition hover:text-foreground md:py-0">Inicio</a></li>
+                    <li><a href="#about" class="block py-3 text-sm text-muted transition hover:text-foreground md:py-0">Nosotros</a></li>
+                    <li><a href="#spaces" class="block py-3 text-sm text-muted transition hover:text-foreground md:py-0">Espacios</a></li>
+                    <li><a href="#faq" class="block py-3 text-sm text-muted transition hover:text-foreground md:py-0">Preguntas</a></li>
+                    <li><a href="#testimonials" class="block py-3 text-sm text-muted transition hover:text-foreground md:py-0">Opiniones</a></li>
+                    <li><a href="#pricing" class="block py-3 text-sm text-muted transition hover:text-foreground md:py-0">Precios</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
 
         <!-- Hero -->
-        <section id="hero" class="hero">
-            <h1 id="hero-title" class="hero-title"><span>Espacios que impulsan <span>tu forma de trabajar</h1>
-            <p>Escritorios, oficinas y salas listas para que tu equipo se concentre, se reúna y crezca sin preocuparse por nada más.</p>
-            <form action="#hero" class="hero-form">
+        <section id="hero" class="hero bg-[image:radial-gradient(circle_at_50%_0%,rgb(255_179_71/0.2),transparent_60%),repeating-linear-gradient(135deg,rgb(255_255_255/0.03)_0_1px,transparent_1px_40px)] px-5 py-20 text-center md:py-32">
+            <h1 class="hero-title text-[clamp(2rem,8vw,3.5rem)] font-bold leading-tight"><span class="text-accent md:block">Espacios que impulsan</span> tu forma de trabajar</h1>
+            <p class="mx-auto mt-4 max-w-xl text-sm text-muted">Escritorios, oficinas y salas listas para que tu equipo se concentre, se reúna y crezca sin preocuparse por nada más.</p>
+            <form action="#hero" class="hero-form mx-auto mt-8 flex max-w-md flex-col gap-3 md:flex-row md:flex-wrap">
                 <label for="hero-email" class="sr-only">Correo electrónico</label>
-                <input type="email" id="hero-email" name="email" placeholder="tucorreo@ejemplo.com"
-                autocomplete="email" required>
-                <button type="submit" class="btn-primary">Reservar visita</button>
+                <input type="email" id="hero-email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required class="peer w-full rounded-pill border border-white/20 bg-transparent px-5 py-3 text-sm placeholder:text-muted focus-visible:border-accent focus-visible:outline-none [&:user-invalid]:border-error md:flex-1">
+                <button type="submit" class="btn-primary rounded-pill bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">Reservar visita</button>
+                <p class="hidden w-full text-sm text-error peer-[:user-invalid]:block">Ingresa un correo válido.</p>
             </form>
         </section>
 
         <!-- Nosotros -->
-        <section id="about" class="about">
+        <section id="about" class="about mx-auto grid max-w-5xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center lg:gap-16 lg:py-24">
             <div>
-                <p class="eyebrow">Nosotros</p>
-                <h2 id="about-title">Un lugar pensado para concentrarte y conectar</h2>
-                <p>Tenemos tres sedes en El Poblado, Laureles y Envigado con internet de fibra, cafe de origen y comunidad. Llegas con tu portatil y nosotros nos encargamos del resto</p>
-                <a href="#spaces" class="btn-primary">Ver espacios →</a>
+                <p class="eyebrow inline-block rounded-pill bg-accent/15 px-3 py-1 text-xs font-semibold uppercase text-accent">Nosotros</p>
+                <h2 class="mt-4 text-[clamp(1.5rem,5vw,2.25rem)] font-bold leading-tight">Un lugar pensado para concentrarte y conectar</h2>
+                <p class="mt-4 text-sm text-muted">Tenemos tres sedes en El Poblado, Laureles y Envigado con internet de fibra, café de origen y comunidad. Llegas con tu portátil y nosotros nos encargamos del resto.</p>
+                <a href="#spaces" class="btn-primary mt-6 inline-block rounded-pill bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">Ver espacios →</a>
             </div>
-            <img src="assets/img/cowork.png" alt="Personas trabajando con sus portátiles en un coworking"
-            width="640" height="480" loading="lazy">
+            <img src="assets/img/cowork.png" alt="Personas trabajando con sus portátiles en un coworking" width="640" height="480" loading="lazy" class="w-full rounded-card">
         </section>
 
+        <!-- Espacios -->
         <section id="spaces" class="spaces" aria-labelledby="spaces-title">
             <header>
-                <p class="eyebrow">Espacios </p>
-                <h2 id="spaces-title">Planes para cada etapa de tu equipo </h2>
-                <p>Freelancers, startups y equipos remotos ya trabajan con nosotros todos los días. </p>
+                <p class="eyebrow">Espacios</p>
+                <h2 id="spaces-title">Planes para cada etapa de tu equipo</h2>
+                <p>Freelancers, startups y equipos remotos ya trabajan con nosotros todos los días.</p>
             </header>
             <ul class="space-list">
                 <li class="space-card">
-                    <span class="icon-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor preview-icon"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+                    <span class="icon-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
                     <div>
-                        <h3>Escritorio flexible </h3>
+                        <h3>Escritorio flexible</h3>
                         <p>Elige cualquier puesto libre y trabaja el día que quieras.</p>
                     </div>
                 </li>
                 <li class="space-card">
-                    <span class="icon-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-key preview-icon"><path d="m2 21 9.6-9.6"/><path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19"/><circle cx="15.5" cy="7.5" r="5.5"/></svg></span>
+                    <span class="icon-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 21 9.6-9.6"/><path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19"/><circle cx="15.5" cy="7.5" r="5.5"/></svg></span>
                     <div>
-                        <h3>Oficina Privada </h3>
+                        <h3>Oficina privada</h3>
                         <p>Un espacio cerrado para tu equipo, con llave y mobiliario incluido.</p>
                     </div>
                 </li>
                 <li class="space-card">
-                    <span class="icon-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users preview-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+                    <span class="icon-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
                     <div>
-                        <h3>Salas de reunión </h3>
-                        <p>Reservalas por horas, con pantalla y videollamadas listas</p>
+                        <h3>Salas de reunión</h3>
+                        <p>Resérvalas por horas, con pantalla y videollamada listas.</p>
                     </div>
                 </li>
             </ul>
         </section>
 
+        <!-- Preguntas -->
         <section id="faq" class="faq" aria-labelledby="faq-title">
             <div>
-                <h2 id="faq-title">Preguntas frecuentes </h2>
+                <h2 id="faq-title">Preguntas frecuentes</h2>
                 <details>
-                <summary>¿Puedo visitar antes de pagar? </summary>
-                <p>Sí. Reserva una visita gratis y trabaja un día completo con nosotros.</p>
+                    <summary>¿Puedo visitar antes de pagar?</summary>
+                    <p>Sí. Reserva una visita gratis y trabaja un día completo con nosotros.</p>
                 </details>
                 <details>
-                <summary>¿Que incluye la membresia? </summary>
-                <p>Incluye acceso a todos los espacios, servicios de administración y soporte técnico.</p>
+                    <summary>¿Qué incluye la membresía?</summary>
+                    <p>Internet, café, impresión básica, lockers y acceso a eventos de la comunidad.</p>
                 </details>
                 <details>
-                <summary>¿Puedo cambiar de plan? </summary>
-                <p>Si, puedes cambiar de plan con 12 horas de anticipación.</p>
+                    <summary>¿Puedo cambiar de plan?</summary>
+                    <p>Claro. Puedes subir o bajar de plan cada mes sin penalidad.</p>
                 </details>
             </div>
 
             <div class="newsletter">
-                <h3>¿Quieres conocer Altura? </h3>
+                <h3>¿Quieres conocer Altura?</h3>
                 <p>Suscríbete a nuestro boletín y recibe eventos, promociones y novedades de la comunidad.</p>
                 <form action="#faq" class="newsletter-form">
                     <label for="newsletter-email" class="sr-only">Correo electrónico</label>
@@ -139,55 +146,56 @@
             </div>
         </section>
 
+        <!-- Opiniones -->
         <section id="testimonials" class="testimonials" aria-labelledby="testimonials-title">
-            <p class="eyebrow">Opiniones </section>/p>
-            <h2 id="testimonials-title">Lo que dice nuestra comunidad </h2>
+            <p class="eyebrow">Opiniones</p>
+            <h2 id="testimonials-title">Lo que dice nuestra comunidad</h2>
             <div class="testimonial-track">
                 <article id="testimonial-1" class="testimonial-card">
                     <figure>
                         <figcaption>
-                        <span class="avatar" aria-hidden="true">LM </span>
-                        <div><h3>Laura Mejía </h3><p>Diseñadora freelance </p> </div>
+                            <span class="avatar" aria-hidden="true">LM</span>
+                            <div><h3>Laura Mejía</h3><p>Diseñadora freelance</p></div>
                         </figcaption>
-                        <blockquote><p>"Desde que trabajo en Altura soy el doble de productiva. Y el café es buenísimo."</p> </blockquote>
+                        <blockquote><p>"Desde que trabajo en Altura soy el doble de productiva. Y el café es buenísimo."</p></blockquote>
                     </figure>
                 </article>
                 <article id="testimonial-2" class="testimonial-card">
                     <figure>
                         <figcaption>
-                        <span class="avatar" aria-hidden="true">AC </span>
-                        <div><h3>Andres Cardona </h3><p>CEO de una startup </p> </div>
+                            <span class="avatar" aria-hidden="true">AC</span>
+                            <div><h3>Andrés Cardona</h3><p>CEO de una startup</p></div>
                         </figcaption>
-                        <blockquote><p>"Pasamos de tres a doce personas sin cambiar de oficina. Crecieron con nosotros"</p> </blockquote>
+                        <blockquote><p>"Pasamos de tres a doce personas sin cambiar de oficina. Crecieron con nosotros."</p></blockquote>
                     </figure>
                 </article>
                 <article id="testimonial-3" class="testimonial-card">
                     <figure>
                         <figcaption>
-                        <span class="avatar" aria-hidden="true">SR </span>
-                        <div><h3>Sofia Rendon </h3><p>Desarrolladora remota </p> </div>
+                            <span class="avatar" aria-hidden="true">SR</span>
+                            <div><h3>Sofía Rendón</h3><p>Desarrolladora remota</p></div>
                         </figcaption>
-                        <blockquote><p>"Encontre una comunidad increible. Ya no trabajo sola desde la casa."</p> </blockquote>
+                        <blockquote><p>"Encontré una comunidad increíble. Ya no trabajo sola desde la casa."</p></blockquote>
                     </figure>
                 </article>
             </div>
 
             <nav class="carousel-dots" aria-label="Indicadores de opiniones">
-                <a href="#testimonial-1" aria-label="Opinión 1">1 </a>
-                <a href="#testimonial-2" aria-label="Opinión 2">2 </a>
-                <a href="#testimonial-3" aria-label="Opinión 3">3 </a>
+                <a href="#testimonial-1" aria-label="Opinión 1">1</a>
+                <a href="#testimonial-2" aria-label="Opinión 2">2</a>
+                <a href="#testimonial-3" aria-label="Opinión 3">3</a>
             </nav>
         </section>
     </main>
 
     <footer class="site-footer">
-        <p>© 2026 Altura Cowork. Todos los derechos reservados. /p>
+        <p>© 2026 Altura Cowork. Todos los derechos reservados.</p>
         <nav aria-label="Enlaces del pie de página">
             <ul>
-                <li><a href="#about">Nosotros </a> </li>
-                <li><a href="#spaces">Espacios </a> </li>
-                <li><a href="#testimonials">Opiniones </a> </li>
-                <li><a href="#home">Volver arriba ↑ </a> </li>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#spaces">Espacios</a></li>
+                <li><a href="#testimonials">Opiniones</a></li>
+                <li><a href="#home">Volver arriba ↑</a></li>
             </ul>
         </nav>
     </footer>
